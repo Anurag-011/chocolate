@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Chocolate Day 🤎</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+* { box-sizing: border-box; }
+
+/* ===== THEME ===== */
+:root{
+  --bg:
+    radial-gradient(circle at top, rgba(255,220,180,.25), transparent 55%),
+    linear-gradient(135deg, #2a160d, #5a2a14);
+  --choc-dark: #3b1f14;
+  --choc-mid: #6b3a1e;
+  --choc-light: #9c5a2e;
+  --cream: #f6e7d8;
+  --gold: #caa35a;
+}
+
+body{
+  font-family: 'Playfair Display', serif;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+/* ===== SCREENS ===== */
+.screen{
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .9s ease;
+}
+.screen.active{
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* ===== TEXT ===== */
+.title{
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-shadow: 0 2px 10px rgba(0,0,0,.6);
+}
+.sub{
+  margin-top: 14px;
+  font-size: 1.1rem;
+  opacity: .9;
+}
+.line{
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  margin-top: 16px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.6);
+}
+
+/* ===== BOX ===== */
+.box{
+  width: min(80vw, 380px);
+  height: min(55vh, 260px);
+  background: linear-gradient(135deg, #5b2a14, #3b1f14);
+  border-radius: 18px;
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.6),
+    inset 0 0 20px rgba(255,255,255,.08);
+  position: relative;
+  cursor: pointer;
+}
+.lid{
+  position: absolute;
+  top: -18%;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(135deg, #6b3a1e, #3b1f14);
+  border-radius: 18px 18px 10px 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.6);
+  transform-origin: bottom center;
+  transition: transform 1s ease;
+}
+.box.open .lid{
+  transform: rotateX(75deg) translateY(-10px);
+}
+
+/* ===== CHOCOLATES ===== */
+.tray{
+  position: absolute;
+  inset: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-content: center;
+}
+.choc{
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #fff3, transparent 35%),
+    linear-gradient(135deg, var(--choc-light), var(--choc-mid), var(--choc-dark));
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.6),
+    inset 0 0 10px rgba(255,255,255,.15);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px) scale(.95);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.choc.show{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.choc.opened{
+  opacity: .25;
+  pointer-events: none;
+}
+
+/* ===== MESSAGE CARD ===== */
+.card{
+  margin-top: 22px;
+  padding: 18px 22px;
+  max-width: 90%;
+  background: linear-gradient(135deg, #6b3a1e, #3b1f14);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.6);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.card.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== FINAL ===== */
+.final{
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  text-shadow: 0 2px 10px rgba(0,0,0,.6);
+}
+.small{
+  margin-top: 10px;
+  opacity: .85;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+<div class="screen active" id="landing">
+  <div class="title">I got you something…</div>
+  <div class="sub">Tap to open 🍫</div>
+</div>
+
+<!-- BOX -->
+<div class="screen" id="boxScreen">
+  <div class="box" id="box">
+    <div class="lid"></div>
+    <div class="tray">
+      <div class="choc"></div>
+      <div class="choc"></div>
+      <div class="choc"></div>
+      <div class="choc"></div>
+      <div class="choc"></div>
+    </div>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+
+<!-- AFTER -->
+<div class="screen" id="after">
+  <div class="line">That’s all the chocolates I had…</div>
+  <div class="line" style="margin-top:10px;"><strong>But you’re my favorite treat.</strong></div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+  <div class="final">Happy Chocolate Day 🤎</div>
+  <div class="small">Always for you.</div>
+  <div class="small">Tera Anurag</div>
+</div>
+
+<script>
+const messages = [
+  "Because your eyes are brown… just like chocolate.",
+  "Because you make everything sweeter.",
+  "Because you deserve to be spoiled.",
+  "Because I miss you.",
+  "Because you’re my comfort on hard days."
+];
+
+const screens = {
+  landing: document.getElementById("landing"),
+  box: document.getElementById("boxScreen"),
+  after: document.getElementById("after"),
+  final: document.getElementById("final")
+};
+
+const box = document.getElementById("box");
+const chocs = Array.from(document.querySelectorAll(".choc"));
+const card = document.getElementById("card");
+
+let opened = 0;
+let started = false;
+
+/* START */
+document.body.addEventListener("click", () => {
+  if (!started) {
+    started = true;
+    screens.landing.classList.remove("active");
+    screens.box.classList.add("active");
+    setTimeout(openBox, 400);
+  }
+});
+
+function openBox(){
+  box.classList.add("open");
+  chocs.forEach((c,i)=> setTimeout(()=> c.classList.add("show"), i*150));
+}
+
+/* CHOCOLATE TAPS */
+chocs.forEach((c, i) => {
+  c.addEventListener("click", () => {
+    if (c.classList.contains("opened")) return;
+    c.classList.add("opened");
+    card.textContent = messages[i];
+    card.classList.add("show");
+    opened++;
+    if (opened === chocs.length) {
+      setTimeout(showAfter, 1200);
+    }
+  });
+});
+
+function showAfter(){
+  screens.box.classList.remove("active");
+  screens.after.classList.add("active");
+  setTimeout(showFinal, 3500);
+}
+
+function showFinal(){
+  screens.after.classList.remove("active");
+  screens.final.classList.add("active");
+}
+</script>
+
+</body>
+</html>
